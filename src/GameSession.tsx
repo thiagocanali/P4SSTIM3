@@ -1,8 +1,10 @@
-import {useRef} from 'react';
+import {useLayoutEffect,useState,useCallback} from 'react';
 import type {ComponentType} from 'react';
 import type {Props} from './catalog';
-import {acceptScore} from './lib/session';
+import {createCompletionGate} from './lib/session';
 export function GameSession({component:Game,restart,paused,onScore}:Props & {component:ComponentType<Props>}) {
- const completed=useRef(false);
- return <Game restart={restart} paused={paused} onScore={score=>{if(!acceptScore(completed.current,score))return;completed.current=true;onScore(score)}}/>;
+ const [gate]=useState(createCompletionGate);
+ useLayoutEffect(()=>{gate.activate();return ()=>gate.deactivate()},[gate]);
+ const submit=useCallback((score:number)=>{if(gate.submit(score))onScore(score)},[gate,onScore]);
+ return <Game restart={restart} paused={paused} onScore={submit}/>;
 }

@@ -48,8 +48,11 @@ test('Code Breaker rejects invalid and repeated guesses without losing turns', a
 });
 test('Escape pauses and resumes a running game', async ({ page }) => {
   await page.goto('/play/signal-match');
-  await page.keyboard.press('Escape');
+  await page.keyboard.down('Escape');
   await expect(page.getByText('YOUR GAME IS WAITING.')).toBeVisible();
+  await page.keyboard.down('Escape');
+  await expect(page.getByText('YOUR GAME IS WAITING.')).toBeVisible();
+  await page.keyboard.up('Escape');
   await page.keyboard.press('Escape');
   await expect(page.getByText('YOUR GAME IS WAITING.')).toHaveCount(0);
 });
@@ -124,6 +127,13 @@ test('Chaos Button ends on a forbidden press and saves its score', async ({ page
   await expect(page.locator('.history-entry')).toHaveCount(1);
   await expect(page.locator('.history-entry')).toContainText('30 PTS');
 });
+test('Space activates the focused pause button in Pixel Dash', async ({ page }) => {
+  await page.goto('/play/pixel-dash');
+  await expect(page.locator('.runner canvas')).toBeVisible();
+  await page.getByRole('button', { name: /PAUSE/i }).press('Space');
+  await expect(page.getByText('YOUR GAME IS WAITING.')).toBeVisible();
+});
+
 test('Pixel Dash collision records one completed round', async ({ page }) => {
   await page.goto('/play/pixel-dash');
   await expect(page.getByRole('button', { name: /GAME OVER — RESTART ABOVE/ })).toBeVisible({ timeout: 15000 });
@@ -162,4 +172,4 @@ test('installed service worker opens all eleven games offline', async ({ page, c
  test('catalog categories are unique',async({page})=>{await page.goto('/explore');const labels=await page.locator('.pills button').allTextContents();expect(new Set(labels).size).toBe(labels.length)});
  test('Mine Protocol first click cannot lose',async({page})=>{await page.addInitScript(()=>{Math.random=()=>0});await page.goto('/play/mine-protocol');await page.getByRole('button',{name:'Cell 2',exact:true}).click();await expect(page.getByText('MINE HIT',{exact:true})).toHaveCount(0);await expect(page.getByRole('button',{name:'Cell 2',exact:true})).toBeDisabled()});
 
-test('home showcases aim lab and studio games',async({page})=>{await page.goto('/');await expect(page.getByRole('heading',{name:'MORE FROM OUR STUDIO.'})).toBeVisible();await expect(page.getByRole('link',{name:'GitHub FAISKO'})).toHaveAttribute('href','https://github.com/thiagocanali/faisko');await page.getByRole('link',{name:/ENTER THE SHOOTING RANGE/}).click();await page.getByRole('button',{name:'START CLASSIC AIM'}).click();for(let i=0;i<30;i++)await page.getByRole('button',{name:'Aim target'}).click();await expect(page.getByRole('heading',{name:'SESSION COMPLETE'})).toBeVisible();await expect(page.getByText(/Accuracy: 100.0%/)).toBeVisible();await page.getByRole('button',{name:'PLAY AGAIN'}).click();await expect(page.getByText('HITS 0/30 · MISSES 0')).toBeVisible();});
+test('home showcases aim lab and studio games',async({page})=>{await page.goto('/');await expect(page.getByRole('heading',{name:'MORE FROM OUR STUDIO.'})).toBeVisible();await expect(page.getByRole('link',{name:'GitHub FAISKO'})).toHaveAttribute('href','https://github.com/thiagocanali/faisko');await page.getByRole('link',{name:/ENTER THE SHOOTING RANGE/}).click();await page.getByRole('button',{name:'START CLASSIC AIM'}).click();await page.locator('.aim-field').click({button:'right',position:{x:5,y:5}});await expect(page.getByText('HITS 0/30 · MISSES 0')).toBeVisible();for(let i=0;i<30;i++)await page.getByRole('button',{name:'Aim target'}).click();await expect(page.getByRole('heading',{name:'SESSION COMPLETE'})).toBeVisible();await expect(page.getByText(/Accuracy: 100.0%/)).toBeVisible();await page.getByRole('button',{name:'PLAY AGAIN'}).click();await expect(page.getByText('HITS 0/30 · MISSES 0')).toBeVisible();});

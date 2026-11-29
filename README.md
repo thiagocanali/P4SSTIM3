@@ -58,6 +58,7 @@ Initial `/aim-lab` release: Classic Aim (30 targets, elapsed time per target, ac
 - [ROADMAP.md](ROADMAP.md): prioritized delivery plan.
 - [AGENTS.md](AGENTS.md): instructions for coding agents.
 - [PROGRESS.md](PROGRESS.md): verified checkpoints.
+- [Game Factory V1 specification](docs/GAME_FACTORY.md)
 - [Aim Lab specification](docs/AIM_LAB.md)
 - [Human Performance Lab specification](docs/BENCHMARKS.md)
 - [Studio showcase specification](docs/STUDIO.md)

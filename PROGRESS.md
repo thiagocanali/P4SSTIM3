@@ -7,3 +7,9 @@
 - Eleven existing arcade games preserved; prior baseline 769ab4b had 25 unit tests and 30 browser tests according to CI 45794919658. New run counts not inspected.
 - Pending: foundation quality gates, Aim Lab input/timing hardening, persisted results, remaining drills/benchmarks, official studio art, public FAISKO gameplay URL verification.
 - Strategic documentation consolidated. No claim that automation was updated or all planned features implemented.
+
+## Game Factory V1 work package — 2026-11-29
+- Baseline main `d0f498977`; open PR #1 `Polimento final do arcade` inspected and intentionally left untouched (it changes App, Showcase, PixelDash, styles, E2E).
+- Introduced validated versioned metadata and deterministic game selection in `src/gameFactory.ts`; registered all 11 existing games with difficulty/controls metadata while preserving gameplay components.
+- Added isolated unit tests and `docs/GAME_FACTORY.md` with onboarding for future minigames. This work does **not** implement a shared lifecycle engine or a new game.
+- CI and merger status: pending for this branch; inspect exact SHA before marking verified. No deployment assumed.

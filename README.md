@@ -47,3 +47,7 @@ See [QUALITY_CHECKLIST.md](QUALITY_CHECKLIST.md). The current hosted MVP is **no
 ## Deployment
 
 Vercel builds `dist/` with a SPA fallback from `vercel.json`. There are no manual deployment steps for normal pushes to the default branch.
+
+## Aim Lab and studio showcase
+
+Initial `/aim-lab` release: Classic Aim (30 targets, elapsed time per target, accuracy, restart/cancel) and a link to Reflex Arena. `/our-games` and the homepage showcase FAISKO, VARZYA, IMPAKT and PEREGRINO. Planned: persistent benchmark results, eleven human benchmarks, advanced 2D drills, 3D arena, training routines and analytics. These are not yet implemented. The 52 arcade-game target remains separate.

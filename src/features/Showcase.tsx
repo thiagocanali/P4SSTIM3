@@ -1,0 +1,19 @@
+import { Link } from 'react-router-dom';
+import { useState, useRef } from 'react';
+const projects = [
+ {name:'FAISKO',tag:'COMPETITIVE ARENA FPS',description:'Master movement, rocket jumps and airshots in a fast arena FPS.',repo:'faisko',color:'#ff9b50'},
+ {name:'VARZYA',tag:'GAMEPLAY FIRST. PERFORMANCE ALWAYS.',description:'A competitive MOBA combining fantasy, arcane technology and mechanical skill.',repo:'varzya',url:'https://varzya.vercel.app/',color:'#b59bff'},
+ {name:'IMPAKT',tag:'PRECISION HITS HARD.',description:'Turn-based tactical artillery where angles, power and precision matter.',repo:'impakt',url:'https://impakt-game.vercel.app/',color:'#ffd34d'},
+ {name:'PEREGRINO',tag:'A JOURNEY OF FAITH',description:'Explore biblical stories through adventure, discovery and challenges.',repo:'peregrino',url:'https://jogoperegrino.vercel.app/',color:'#8acba2'}
+];
+export function AimBanner(){return <section className="aim-banner"><div><small>THE SHOOTING RANGE / AIM LAB</small><h2>TRAIN. AIM. DOMINATE.</h2><p>Sharpen your precision and reflexes. Free, instant browser training.</p><Link className="btn primary" to="/aim-lab">ENTER THE SHOOTING RANGE ↗</Link></div><span aria-hidden="true" className="aim-emblem">◎</span></section>}
+export function StudioGames(){return <section className="studio-section"><div className="section-heading"><div><small>INDEPENDENT GAMES / OUR STUDIO</small><h2>MORE FROM <span>OUR STUDIO.</span></h2><p>Discover our other creations.</p></div></div><div className="grid">{projects.map(p=><article className="studio-card" key={p.repo} style={{borderTopColor:p.color}}><small>{p.tag}</small><h3 style={{color:p.color}}>{p.name}</h3><p>{p.description}</p><div>{p.url&&<a className="btn primary" href={p.url} target="_blank" rel="noopener noreferrer">PLAY ↗</a>}<a className="btn outline" href={'https://github.com/thiagocanali/'+p.repo} target="_blank" rel="noopener noreferrer" aria-label={'GitHub '+p.name}>GITHUB ↗</a></div></article>)}</div></section>}
+export function AimLab(){
+ const [phase,setPhase]=useState<'ready'|'playing'|'done'>('ready');
+ const [hits,setHits]=useState(0),[misses,setMisses]=useState(0),[elapsed,setElapsed]=useState(0);
+ const [target,setTarget]=useState({x:50,y:50});
+ const start=useRef(0),count=useRef(0),active=useRef(false);
+ function begin(){count.current=0;active.current=true;setHits(0);setMisses(0);setElapsed(0);setTarget({x:50,y:50});start.current=performance.now();setPhase('playing')}
+ function hit(){if(!active.current)return;count.current++;setHits(count.current);if(count.current===30){active.current=false;setElapsed(performance.now()-start.current);setPhase('done');return}setTarget({x:10+Math.random()*80,y:12+Math.random()*76})}
+ return <section className="wrap aim-page"><Link className="back" to="/">← BACK HOME</Link><h1>AIM LAB<span className="lime">.</span></h1><p>THE SHOOTING RANGE / CLASSIC AIM — hit 30 targets as quickly and accurately as possible.</p><div className="aim-stats" aria-live="polite">HITS {hits}/30 · MISSES {misses}</div>{phase==='playing'?<div className="aim-field" onPointerDown={e=>{if(active.current&&e.target===e.currentTarget)setMisses(n=>n+1)}}><button className="aim-target" aria-label="Aim target" style={{left:target.x+'%',top:target.y+'%'}} onPointerDown={e=>{if(e.button===0){e.preventDefault();hit()}}}/></div>:<div className="aim-result">{phase==='done'&&<><h2>SESSION COMPLETE</h2><p>Average: {Math.round(elapsed/30)} ms per target · Accuracy: {(100*hits/(hits+misses)).toFixed(1)}%</p></>}<button className="btn primary" onClick={begin}>{phase==='done'?'PLAY AGAIN':'START CLASSIC AIM'}</button></div>}{phase==='playing'&&<button className="btn outline" onClick={()=>{active.current=false;setPhase('ready')}}>CANCEL SESSION</button>}<p>Mouse or touch required for this precision exercise. More training modes are planned.</p><Link className="btn outline" to="/play/reflex-arena">TRAIN REFLEXES ↗</Link><StudioGames/></section>
+}

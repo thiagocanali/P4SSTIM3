@@ -16,3 +16,5 @@
 
 - CI [46300413078](https://github.com/thiagocanali/P4SSTIM3/actions/runs/46300413078) succeeded for 76e8b15. PR #2 remains open.
 - Follow-up: mounted session completion gate rejects callbacks before activation and after cleanup; preserves exactly-once submission across effect reactivation. Three regression tests added. Follow-up CI pending; full lifecycle V2 remains planned.
+
+- CI 46301075696 succeeded for 2c52fe0. Code Breaker pilot now uses shared lifecycle transitions; four unit tests added for pause/resume, terminal immutability, invalid results and abandonment/error primitives. Host abandonment/error integration and other game adapters remain pending. New CI pending.

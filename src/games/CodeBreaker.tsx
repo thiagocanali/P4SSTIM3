@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import type { Props } from '../catalog';
 import { checkGuess, codeBreakerScore, makeCode } from '../lib/codeBreaker';
+import { initialRound, transition } from '../lib/lifecycle';
 import type { Attempt } from '../lib/codeBreaker';
 
 export default function CodeBreaker({ onScore, paused }: Props) {
@@ -9,11 +10,13 @@ export default function CodeBreaker({ onScore, paused }: Props) {
   const [guess, setGuess] = useState('');
   const [history, setHistory] = useState<Attempt[]>([]);
   const [error, setError] = useState('');
-  const won = history.some(h => h.exact === 3);
-  const lost = history.length >= 8 && !won;
+  const [round, setRound] = useState(initialRound);
+  const won = round.phase === 'won';
+  const lost = round.phase === 'lost';
+  const visibleRound = paused ? transition(round, { type: 'pause' }) : round;
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (won || lost || paused) return;
+    if (won || lost || visibleRound.phase === 'paused') return;
     if (!/^[0-9]{3}$/.test(guess) || new Set(guess).size !== 3) {
       setError('Enter three different digits to submit.');
       return;
@@ -27,10 +30,14 @@ export default function CodeBreaker({ onScore, paused }: Props) {
     setHistory(next);
     setGuess('');
     setError('');
-    if (attempt.exact === 3) onScore(codeBreakerScore(next.length));
-    else if (next.length === 8) onScore(0);
+    const playing = transition(round, { type: 'start' });
+    const result = attempt.exact === 3
+      ? transition(playing, { type: 'finish', outcome: 'won', score: codeBreakerScore(next.length) })
+      : next.length === 8 ? transition(playing, { type: 'finish', outcome: 'lost', score: 0 }) : playing;
+    setRound(result);
+    if (result.score !== null) onScore(result.score);
   }
-  return <div className="logic">
+  return <div className="logic" data-round-phase={visibleRound.phase}>
     <small>THE SECRET CODE</small>
     <div className="secret" aria-label={won ? 'Secret code ' + code : 'Secret code hidden'}>{won ? code : '? ? ?'}</div>
     <p>3 UNIQUE DIGITS / 8 ATTEMPTS</p>

@@ -24,3 +24,6 @@ Games receive `{ onScore, restart, paused }` and must respect pause and complete
 
 ## Planned V2 (not implemented)
 Introduce lifecycle states `ready/playing/paused/won/lost/abandoned/error`, session IDs and canonical game result events, result/version migrations, reusable pause/timer primitives and a scaffolding template. Pilot on Code Breaker, then migrate gradually. Do not invent support in existing games.
+
+## V2 pilot — Code Breaker
+Pure lifecycle transitions in `src/lib/lifecycle.ts` now drive Code Breaker ready/playing/won/lost and its projected pause state. Terminal outcomes cannot transition or resubmit. Host remount resets the round. Abandon/error transitions are unit-tested primitives, not yet wired to host events. Other games retain their existing contract; session IDs and persisted result events remain pending.

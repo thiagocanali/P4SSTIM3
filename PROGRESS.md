@@ -18,3 +18,5 @@
 - Follow-up: mounted session completion gate rejects callbacks before activation and after cleanup; preserves exactly-once submission across effect reactivation. Three regression tests added. Follow-up CI pending; full lifecycle V2 remains planned.
 
 - CI 46301075696 succeeded for 2c52fe0. Code Breaker pilot now uses shared lifecycle transitions; four unit tests added for pause/resume, terminal immutability, invalid results and abandonment/error primitives. Host abandonment/error integration and other game adapters remain pending. New CI pending.
+
+- PR ZERO: synchronized main polish and corrected start transition to keep resumeTo consistent with playing. CI 46302095724 failed one pause/resume regression; fresh CI pending. No production validation claimed.

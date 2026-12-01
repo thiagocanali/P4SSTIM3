@@ -5,7 +5,7 @@ export const initialRound = (): Round => ({ phase: 'ready', score: null, resumeT
 export function transition(round: Round, event: RoundEvent): Round {
  if (['won','lost','abandoned','error'].includes(round.phase)) return round;
  switch(event.type) {
-  case 'start': return round.phase === 'ready' ? {...round,phase:'playing'} : round;
+  case 'start': return round.phase === 'ready' ? {...round,phase:'playing',resumeTo:'playing'} : round;
   case 'pause': return round.phase === 'ready' || round.phase === 'playing' ? {...round,resumeTo:round.phase,phase:'paused'} : round;
   case 'resume': return round.phase === 'paused' ? {...round,phase:round.resumeTo} : round;
   case 'abandon': return {...round,phase:'abandoned'};

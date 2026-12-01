@@ -14,6 +14,7 @@ Status: [x] delivered with evidence; [ ] pending. A phase is not complete until 
 - [ ] Official artwork, verify external gameplay URLs, responsive showcase and contextual recommendations.
 
 ## 03 Game Factory
+- [ ] V1 validated registry with game version, difficulty, declared controls and selection tests (implemented in the pending Game Factory PR; mark complete only after CI and merge).
 - [ ] Versioned manifest: ID, name, description, category, difficulty, duration, instructions, controls, version and lazy loader.
 - [ ] Lifecycle ready/playing/paused/won/lost/abandoned/error; initialization, restart, completion, score and session IDs.
 - [ ] Shared contract tests, template/generator, incremental adapters for existing games; pilot Code Breaker.

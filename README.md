@@ -51,3 +51,13 @@ Vercel builds `dist/` with a SPA fallback from `vercel.json`. There are no manua
 ## Aim Lab and studio showcase
 
 Initial `/aim-lab` release: Classic Aim (30 targets, elapsed time per target, accuracy, restart/cancel) and a link to Reflex Arena. `/our-games` and the homepage showcase FAISKO, VARZYA, IMPAKT and PEREGRINO. Planned: persistent benchmark results, eleven human benchmarks, advanced 2D drills, 3D arena, training routines and analytics. These are not yet implemented. The 52 arcade-game target remains separate.
+
+## Project governance
+
+- [MASTER_DIRECTIVE.md](MASTER_DIRECTIVE.md): product vision and non-negotiable principles.
+- [ROADMAP.md](ROADMAP.md): prioritized delivery plan.
+- [AGENTS.md](AGENTS.md): instructions for coding agents.
+- [PROGRESS.md](PROGRESS.md): verified checkpoints.
+- [Aim Lab specification](docs/AIM_LAB.md)
+- [Human Performance Lab specification](docs/BENCHMARKS.md)
+- [Studio showcase specification](docs/STUDIO.md)
